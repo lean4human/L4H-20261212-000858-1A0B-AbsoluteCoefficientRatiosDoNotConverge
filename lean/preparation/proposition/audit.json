@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The absence of a quadratic term is permitted, and the zeroth power is the constant polynomial one.",
+      "clause": "integer-polynomial",
+      "conclusion": "The first local Lean binding supplies exactly the polynomial whose powers enter the coefficient sums.",
+      "definitions": "The integer polynomial has constant coefficient one, linear coefficient one, and cubic coefficient minus one, as in the OEIS definition.",
+      "dependencies": "Mathlib supplies integer polynomials, the distinguished indeterminate, and natural powers of polynomials.",
+      "hypotheses": "The polynomial is fixed by the source definition and is available at every index without auxiliary parameters.",
+      "nonvacuity": "An explicit integer polynomial provides the power at every natural exponent, including zero.",
+      "quantifiers": "A single fixed polynomial is used for every nonnegative integer exponent in the sequence.",
+      "scope_and_credit": "This polynomial comes from the sequence definition in OEIS A195417, whose entry author line names Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range has one index at zero exponent. Internal zero coefficients contribute zero and the highest allowed index is included.",
+      "clause": "complete-coefficient-sum",
+      "conclusion": "The second local binding yields the entire coefficient sum specified by the source for that index.",
+      "definitions": "The coefficient operation selects each integer coefficient and its natural absolute value is taken separately before summation.",
+      "dependencies": "The definition uses Mathlib finite ranges, polynomial coefficient extraction and integer natural absolute value.",
+      "hypotheses": "A power with exponent n of this degree-three polynomial has no nonzero coefficient above three times n.",
+      "nonvacuity": "The range contains the constant coefficient at every exponent and each summand has a natural-number value.",
+      "quantifiers": "For each natural exponent the finite range includes every integer index from zero through three times that exponent.",
+      "scope_and_credit": "The coefficientwise sum follows the OEIS definition and uses the sequence submitted by Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero exponent the sum is one and the next sum is three, so the quotient at the starting index exists.",
+      "clause": "positive-denominator-and-real-quotient",
+      "conclusion": "The displayed positivity is a consequence of the two local definitions, and the quotient in Lean is ordinary division by a positive real number.",
+      "definitions": "The constant coefficient of a polynomial power is the corresponding power of its constant coefficient. Both sums are cast to real numbers before division.",
+      "dependencies": "Positivity follows from polynomial multiplication and the finite sum of natural absolute values in the frozen definition.",
+      "hypotheses": "The constant coefficient is one, so the sum has a summand of one and all remaining summands are nonnegative.",
+      "nonvacuity": "Every denominator is at least one by the included constant coefficient, which establishes a complete real sequence.",
+      "quantifiers": "The positivity argument applies to the denominator at every natural index used in the quotient.",
+      "scope_and_credit": "The positivity sentence explains a property of the OEIS definition and supplies no extra restriction to the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural indexing starts at zero. The limit uses every sufficiently large index and excludes any restriction to a selected subsequence.",
+      "clause": "nonconvergence-along-all-natural-indices",
+      "conclusion": "The requirement is nonconvergence to any real number, expressed by negating existence of a Tendsto witness.",
+      "definitions": "The numerator is the next term and the denominator is the current term, both viewed as real numbers.",
+      "dependencies": "The convergence predicate uses Mathlib filters and neighborhoods. The separately registered root-limit theorem supplies the value in the first comment.",
+      "hypotheses": "The sequence is fixed and its positivity makes the quotient meaningful at every index. The statement assumes no extra premises.",
+      "nonvacuity": "The quotient takes a real value for each natural index and the convergence predicate uses the real neighborhood filter.",
+      "quantifiers": "Negated existence ranges over every real limit candidate. The natural atTop filter uses the full sequence of indices.",
+      "scope_and_credit": "The unsigned second OEIS comment supplies the assertion. Revision eleven gives the date of the cited version. The wording about attractors gives no definition and no quantifiers for an additional formal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f7ff24f53b5ae6087db3520cf0613de240520e58a7b52b8b64abfecdb42abf3",
+  "repository": "lean4human/L4H-20261212-000858-1A0B-AbsoluteCoefficientRatiosDoNotConverge",
+  "reviewer_operation": "site-review-tqpuFMkKu2wmDYpkLh_HncZPBzDGPIOJNbXt_rFz-_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS definition supplies the exact integer polynomial and its complete coefficientwise absolute sum. The offset and the first example establish the starting index at zero. The first assertion of the unsigned second comment states that the successive ratio limit does not exist. In the manuscript and Lean this covers every real limit candidate and the full natural sequence. The positive denominator follows from the constant coefficient. The distinct first comment asks for the root limit. The second comment’s attractor observation gives no precise additional claim with definitions or quantifiers.",
+  "source_digest": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92",
+  "target_id": "proposition"
+}
