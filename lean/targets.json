@@ -24,6 +24,30 @@
           "value": "该猜想研究相邻绝对系数和之间的增长倍数是否趋于某个固定值。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the polynomial power is one and the sum is one. At index one the sum is three, so the initial quotient is defined and equals three. All indices are available to the full sequence.",
+        "correspondence": {
+          "conclusion": "There is no real limit of the quotient of the next term by the current term as the natural index tends to infinity.",
+          "correspondence": "The nested Lean definitions preserve the integer coefficient formula and convert each natural sum to a real number before division. Negated existence and the natural atTop filter capture the full nonconvergence claim.",
+          "definitions": "Take the integer polynomial one plus the indeterminate minus its cube. For each natural exponent take absolute values coefficient by coefficient and sum from index zero through three times that exponent.",
+          "hypotheses": "The source fixes the polynomial and the natural sequence. Its constant coefficient is one, so the sums are all positive and no additional condition on the sequence or a subsequence is needed.",
+          "reviewer": "site-review-tqpuFMkKu2wmDYpkLh_HncZPBzDGPIOJNbXt_rFz-_E",
+          "scope": "The first comment independently asks for the value of the root limit. The second comment makes the ratio nonconvergence assertion and then gives an informal observation about attractors. The frozen target captures the precise ratio assertion.",
+          "source_statement": "The definition and second comment of OEIS A195417 revision eleven state the coefficient sum and assert that the successive ratio has no limit."
+        },
+        "dependencies": "The target imports Mathlib for the polynomial, finite sum, integer absolute value, real quotient, and filter definitions. The registered root-limit theorem concerns the first comment on the same sequence.",
+        "domains": "The polynomial coefficients are integers. Exponents, indices and absolute coefficient sums are natural numbers. The two quotient operands and the possible limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "5ddec3733395b2aeb82bfe3f0237f20f3c2575a1ccbc4ec8aee0c5a686a48b82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f7ff24f53b5ae6087db3520cf0613de240520e58a7b52b8b64abfecdb42abf3"
+        },
+        "nonvacuity": "Index zero participates in each coefficient sum. Its coefficient is one for every exponent, so the quotient has positive denominator at every natural index.",
+        "preparer": "site-publication-8ffecf0f3781f05536183226536b1700548314cb",
+        "reviewer": "site-review-tqpuFMkKu2wmDYpkLh_HncZPBzDGPIOJNbXt_rFz-_E",
+        "source_sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92",
+        "target_digest": "0ae270a380b58b00d05e3461d156baa4dcd37cf83668329e5ef9d722b37fe0bd"
+      },
       "source": {
         "authors": [
           "Unsigned OEIS contributor"
@@ -34,7 +58,7 @@
         "revision": "8ffecf0f3781f05536183226536b1700548314cb",
         "sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ae270a380b58b00d05e3461d156baa4dcd37cf83668329e5ef9d722b37fe0bd"
     }
   }
