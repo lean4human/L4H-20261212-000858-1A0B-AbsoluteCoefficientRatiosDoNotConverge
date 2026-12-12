@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.",
+      "id": "integer-polynomial",
+      "lean_fragment": "  let p : Polynomial ℤ := 1 + Polynomial.X - Polynomial.X ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\nHere $[x^j]p(x)^n$ denotes the coefficient of $x^j$ in the integer polynomial $p(x)^n$.",
+      "id": "complete-coefficient-sum",
+      "lean_fragment": "  let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, the constant coefficient of $p(x)^n$ is $1$. Thus $a(n)\\ge 1$, and each ratio is taken in $\\mathbb{R}$.",
+      "id": "positive-denominator-and-real-quotient",
+      "lean_fragment": "  let p : Polynomial ℤ := 1 + Polynomial.X - Polynomial.X ^ 3\n  let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs\n  ¬ ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Conjecture.** There is no real number $L$ for which the ratios along the full sequence of nonnegative integers satisfy\n$$\n\\frac{a(n+1)}{a(n)}\\longrightarrow L\\qquad (n\\to\\infty).\n$$",
+      "id": "nonconvergence-along-all-natural-indices",
+      "lean_fragment": "  ¬ ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ))\n      Filter.atTop (𝓝 L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ffecf0f3781f05536183226536b1700548314cb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records the full sequence of coefficientwise absolute sums and the assertion that the real quotients of consecutive terms have no limit. The positivity of the sums gives every denominator its ordinary real meaning.",
+      "credit": "Paul D. Hanna submitted the sequence entry in September 2011. An unsigned contributor made the conjecture in its second comment. Revision eleven from January 2023 records the comment, whose own date is unknown.",
+      "motivation": "The absolute coefficient sum measures the size of each power of a fixed integer polynomial. The conjecture asks whether the growth factor from one such sum to the next can settle at a single real value.",
+      "statement": "For each nonnegative integer $n$, define\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\nHere $[x^j]p(x)^n$ denotes the coefficient of $x^j$ in the integer polynomial $p(x)^n$.\n\nPaul D. Hanna submitted OEIS entry A195417. An unsigned OEIS contributor stated the following conjecture in the entry’s second comment.\n\n**Conjecture.** There is no real number $L$ for which the ratios along the full sequence of nonnegative integers satisfy\n$$\n\\frac{a(n+1)}{a(n)}\\longrightarrow L\\qquad (n\\to\\infty).\n$$",
+      "title": "Nonconvergence of successive ratios in OEIS A195417"
+    },
+    "zh": {
+      "contribution": "Lean 命题完整记录绝对系数和数列，并断言相邻两项的实数比值没有极限。每个和都为正，所有分母均可用于通常的实数除法。",
+      "credit": "Paul D. Hanna 于二零一一年九月提交该数列条目。一位未署名的贡献者在第二条评论提出猜想。二零二三年一月的第十一版保留了这条评论，评论日期待考。",
+      "motivation": "对一个固定整系数多项式的各个幂，将系数逐项取绝对值后相加，可以衡量每个幂的大小。这个猜想研究相邻两项的增长倍数能否趋于一个固定实数。",
+      "statement": "对每个非负整数 $n$，定义\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\n这里 $[x^j]p(x)^n$ 表示整系数多项式 $p(x)^n$ 中 $x^j$ 的系数。\n\nPaul D. Hanna 提交了 OEIS 条目 A195417。下述猜想由一位未署名的 OEIS 贡献者在该条目的第二条评论中提出。\n\n**猜想。** 不存在实数 $L$ 使相邻项比值沿全体非负整数下标满足\n$$\n\\frac{a(n+1)}{a(n)}\\longrightarrow L\\qquad (n\\to\\infty).\n$$",
+      "title": "OEIS A195417 相邻项比值不收敛猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000858-1A0B-AbsoluteCoefficientRatiosDoNotConverge",
+  "review_scope": {
+    "boundary_cases": "At index zero the polynomial power is one and the sum is one. At index one the sum is three, so the initial quotient is defined and equals three. All indices are available to the full sequence.",
+    "correspondence": {
+      "conclusion": "There is no real limit of the quotient of the next term by the current term as the natural index tends to infinity.",
+      "correspondence": "The nested Lean definitions preserve the integer coefficient formula and convert each natural sum to a real number before division. Negated existence and the natural atTop filter capture the full nonconvergence claim.",
+      "definitions": "Take the integer polynomial one plus the indeterminate minus its cube. For each natural exponent take absolute values coefficient by coefficient and sum from index zero through three times that exponent.",
+      "hypotheses": "The source fixes the polynomial and the natural sequence. Its constant coefficient is one, so the sums are all positive and no additional condition on the sequence or a subsequence is needed.",
+      "reviewer": "site-review-tqpuFMkKu2wmDYpkLh_HncZPBzDGPIOJNbXt_rFz-_E",
+      "scope": "The first comment independently asks for the value of the root limit. The second comment makes the ratio nonconvergence assertion and then gives an informal observation about attractors. The frozen target captures the precise ratio assertion.",
+      "source_statement": "The definition and second comment of OEIS A195417 revision eleven state the coefficient sum and assert that the successive ratio has no limit."
+    },
+    "dependencies": "The target imports Mathlib for the polynomial, finite sum, integer absolute value, real quotient, and filter definitions. The registered root-limit theorem concerns the first comment on the same sequence.",
+    "domains": "The polynomial coefficients are integers. Exponents, indices and absolute coefficient sums are natural numbers. The two quotient operands and the possible limit are real numbers.",
+    "nonvacuity": "Index zero participates in each coefficient sum. Its coefficient is one for every exponent, so the quotient has positive denominator at every natural index.",
+    "preparer": "site-publication-8ffecf0f3781f05536183226536b1700548314cb",
+    "reviewer": "site-review-tqpuFMkKu2wmDYpkLh_HncZPBzDGPIOJNbXt_rFz-_E",
+    "source_sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92",
+    "target_digest": "0ae270a380b58b00d05e3461d156baa4dcd37cf83668329e5ef9d722b37fe0bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Unsigned OEIS contributor"
+    ],
+    "locator": "OEIS entry A195417, internal format, revision eleven, second comment, following the sequence definition.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna submitted the sequence entry on September 17, 2011. An unsigned OEIS contributor stated the conjecture in the second comment of the entry. Revision eleven, dated January 5, 2023, contains the comment. The comment itself is undated.",
+    "revision": "8ffecf0f3781f05536183226536b1700548314cb",
+    "sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92"
+  },
+  "source_digest": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92",
+  "sources": {
+    "README.md": {
+      "sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  let p : Polynomial ℤ := 1 + Polynomial.X - Polynomial.X ^ 3\n  let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs\n  ¬ ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ))\n      Filter.atTop (𝓝 L)\n",
+    "state": "preparing",
+    "target_digest": "0ae270a380b58b00d05e3461d156baa4dcd37cf83668329e5ef9d722b37fe0bd"
+  },
+  "target_id": "proposition"
+}
