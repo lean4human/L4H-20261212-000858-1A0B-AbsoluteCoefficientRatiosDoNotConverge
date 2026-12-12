@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000858-1A0B-AbsoluteCoefficientRatiosDoNotConverge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\nHere $[x^j]p(x)^n$ denotes the coefficient of $x^j$ in the integer polynomial $p(x)^n$.\n\nPaul D. Hanna submitted OEIS entry A195417. An unsigned OEIS contributor stated the following conjecture in the entry’s second comment.\n\n**Conjecture.** There is no real number $L$ for which the ratios along the full sequence of nonnegative integers satisfy\n$$\n\\frac{a(n+1)}{a(n)}\\longrightarrow L\\qquad (n\\to\\infty).\n$$",
+          "title": "Nonconvergence of successive ratios in OEIS A195417",
+          "value": "The conjecture concerns whether the growth from one absolute coefficient sum to the next approaches a single factor."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义\n$$\np(x)=1+x-x^3,\\qquad a(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\n这里 $[x^j]p(x)^n$ 表示整系数多项式 $p(x)^n$ 中 $x^j$ 的系数。\n\nPaul D. Hanna 提交了 OEIS 条目 A195417。下述猜想由一位未署名的 OEIS 贡献者在该条目的第二条评论中提出。\n\n**猜想。** 不存在实数 $L$ 使相邻项比值沿全体非负整数下标满足\n$$\n\\frac{a(n+1)}{a(n)}\\longrightarrow L\\qquad (n\\to\\infty).\n$$",
+          "title": "OEIS A195417 相邻项比值不收敛猜想",
+          "value": "该猜想研究相邻绝对系数和之间的增长倍数是否趋于某个固定值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Unsigned OEIS contributor"
+        ],
+        "locator": "OEIS entry A195417, internal format, revision eleven, second comment, following the sequence definition.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna submitted the sequence entry on September 17, 2011. An unsigned OEIS contributor stated the conjecture in the second comment of the entry. Revision eleven, dated January 5, 2023, contains the comment. The comment itself is undated.",
+        "revision": "8ffecf0f3781f05536183226536b1700548314cb",
+        "sha256": "2a8bdf7d17dadd142f0674ec38736359a44ce9d65e9a445488f1589b760c0a92"
+      },
+      "state": "preparing",
+      "target_digest": "0ae270a380b58b00d05e3461d156baa4dcd37cf83668329e5ef9d722b37fe0bd"
+    }
+  }
 }
